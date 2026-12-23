@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import Enquiry from './Enquiry'
 
 export default function ContactPage() {
@@ -14,7 +15,7 @@ export default function ContactPage() {
         </p>
         <a href="mailto:hello@vrls.ca" className="link-underline mt-6 inline-block text-lg font-medium text-electric">hello@vrls.ca</a>
       </section>
-      <Enquiry formsEnabled={formsEnabled} />
+      <Suspense fallback={<p>Loading enquiry form…</p>}><Enquiry formsEnabled={formsEnabled} /></Suspense>
     </main>
   )
 }

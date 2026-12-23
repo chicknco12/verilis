@@ -178,7 +178,7 @@
 .home-intro {
   position: relative;
   isolation: isolate;
-  padding: clamp(155px,18vh,200px) 0 clamp(68px,10vh,130px);
+  padding: clamp(132px,16vh,175px) 0 clamp(50px,7vh,88px);
   background: radial-gradient(ellipse at 78% 55%,#ebe7ff, transparent 52%),linear-gradient(120deg,#fff,#faf9ff);
 }
 .home-intro::before {
@@ -194,7 +194,7 @@
 }
 .practice-label::before { content:''; width:30px; height:2px; background:currentColor; }
 .home-intro h1 {
-  font-size:clamp(60px,6.3vw,96px); font-weight:590;
+  font-size:clamp(45px,5.65vw,82px); font-weight:590;
   letter-spacing:-.068em; line-height:1.01; margin:26px 0; color:#181527;
 }
 .home-intro h1 span { color:#6042da; }
@@ -212,11 +212,11 @@
   .experience dt { font-size:13px; }
 }
 @media(max-width:780px) {
-  .home-intro { padding:125px 0 min(85vw,420px); }
-  .home-intro::before { inset:auto 0 0; width:auto; height:min(86vw,425px); background-position:center; background-size:contain; }
+  .home-intro { padding:125px 0 min(76vw,400px); }
+  .home-intro::before { inset:auto 0 0; width:auto; height:min(78vw,410px); background-position:center; background-size:contain; }
   .practice-label { font-size:clamp(9px,2.55vw,12px); gap:7px; letter-spacing:.09em; }
   .practice-label::before { width:19px; }
-  .home-intro h1 { font-size:clamp(42px,12.3vw,68px); margin:20px 0; }
+  .home-intro h1 { font-size:clamp(36px,11.6vw,68px); margin:20px 0; }
   .intro-summary { max-width:490px; font-size:16px; }
   .intro-links { gap:8px; margin-top:24px; }
   .intro-links a { padding:13px 11px; font-size:12px; gap:5px; }
@@ -227,3 +227,11 @@
 @media(prefers-reduced-motion:reduce) {
   *, *::before, *::after { animation:none !important; transition:none !important; }
 }
+
+main h1, main h2, main h3 { overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  main h1.text-5xl { font-size: 2.2rem; }
+  .home-intro h1 { font-size: 11.4vw; }
+  nav > div:first-child { padding-inline: 14px; }
+}
+body:has(dialog[open]) { overflow: hidden; }

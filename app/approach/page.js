@@ -13,8 +13,8 @@ export default function ApproachPage() {
   return <main>
     <section className="mx-auto max-w-7xl px-6 pb-24 pt-40 md:px-10 md:pb-32">
       <p className="text-xs tracking-[0.32em] text-gold">OUR APPROACH</p>
-      <h1 className="font-display mt-7 max-w-5xl text-5xl font-semibold leading-[1.03] tracking-tight md:text-7xl">Transformation built around your organization, not a template.</h1>
-      <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">We begin with the context: your constraints, leadership environment, customers, teams and ambitions. Frameworks are tools, never the starting point.</p>
+      <h1 className="font-display mt-7 max-w-5xl text-5xl font-semibold leading-[1.03] tracking-tight md:text-7xl">How we plan and deliver digital change</h1>
+      <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">We start with the people doing the work and the customers who rely on it. Together we choose what to change, test it and measure the result.</p>
     </section>
     <section className="border-y border-border bg-paper">
       <div className="mx-auto max-w-7xl px-6 py-10 md:px-10 md:py-16">
@@ -23,7 +23,7 @@ export default function ApproachPage() {
         </div>)}
       </div>
     </section>
-    <section className="mx-auto max-w-7xl px-6 py-24 text-center md:px-10"><h2 className="font-display mx-auto max-w-4xl text-3xl font-semibold md:text-5xl">Transformation is not a rollout. It is a capability the organization learns to sustain.</h2><Link href="/contact" className="btn-gold mt-10 inline-flex items-center gap-2 rounded-full px-7 py-3.5">Start your transformation <ArrowRight className="h-4 w-4" /></Link></section>
+    <section className="mx-auto max-w-7xl px-6 py-24 text-center md:px-10"><h2 className="font-display mx-auto max-w-4xl text-3xl font-semibold md:text-5xl">Where would you like to start?</h2><Link href="/contact" className="btn-gold mt-10 inline-flex items-center gap-2 rounded-full px-7 py-3.5">Start your transformation <ArrowRight className="h-4 w-4" /></Link></section>
   </main>
 }
 

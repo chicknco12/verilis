@@ -1,15 +1,27 @@
-'use client'
+import Link from 'next/link'
+import { byId } from '@/lib/virellis/services'
+
 
 import { content } from '@/lib/virellis/content'
 import { Reveal, Counter, PageHeader } from '@/components/virellis/ui'
+
+const examples = {
+  Government: ['strategy', 'Plan a public service redesign around application delays, approval steps and the needs of people using the service.'],
+  'Financial Services': ['delivery', 'Coordinate a banking platform rollout across operations, risk and engineering with shared milestones and decision owners.'],
+  Healthcare: ['change', 'Help clinical and administrative teams practise new scheduling and referral workflows before a system goes live.'],
+  Technology: ['agile', 'Reduce the wait between a product decision and a release by resolving cross-team dependencies earlier.'],
+  Retail: ['product', 'Plan an ERP migration around order fulfilment, stock accuracy and peak trading periods.'],
+  Telecommunications: ['ai', 'Test whether automated routing can reduce support queues while giving agents a clear way to handle exceptions.'],
+  Consulting: ['delivery', 'Give client sponsors and delivery partners a common view of scope, risk and decisions across workstreams.'],
+}
 
 const App = () => {
   return (
     <main>
       <PageHeader
         eyebrow="INDUSTRIES"
-        title="Change built for complex environments."
-        subtitle="Virellis helps regulated and high-accountability organisations introduce agile ways of working and manage change without losing control of what matters."
+        title="Digital transformation by industry"
+        subtitle="Explore examples of the problems our consultants can help your team solve."
       />
 
       {/* INDUSTRY GRID */}
@@ -22,8 +34,9 @@ const App = () => {
                   <div className="font-display text-xs tracking-[0.3em] text-gold/80">{String(i + 1).padStart(2, '0')}</div>
                   <h3 className="mt-4 font-display text-xl font-semibold tracking-tight">{ind}</h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                    Agile consulting and change management tailored to the regulatory and operating reality of {ind.toLowerCase()}.
+                    {examples[ind][1]}
                   </p>
+                  <Link href={byId[examples[ind][0]].href} className="mt-5 block text-sm font-medium text-electric">{byId[examples[ind][0]].name} ↗</Link>
                 </div>
               </Reveal>
             ))}

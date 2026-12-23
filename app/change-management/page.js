@@ -1,12 +1,7 @@
-import PracticePage from '@/components/virellis/PracticePage'
-import { content } from '@/lib/virellis/content'
+import PracticePage, { serviceMetadata } from '@/components/virellis/PracticePage'
 
-export default function ChangeManagementPage() {
-  return <PracticePage practice={content.changeManagement} />
-}
+export const metadata = serviceMetadata('change')
 
-export const metadata = {
-  title: 'Change management',
-  description: 'Prepare leaders and teams for change, support adoption and measure new habits at work.',
-  alternates: { canonical: '/change-management' },
+export default function Page() {
+  return <PracticePage id="change" />
 }

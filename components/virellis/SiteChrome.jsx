@@ -3,38 +3,61 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { services } from '@/lib/virellis/services'
+import SiteSearch from './SiteSearch'
+import { ArrowUpRight, Menu, X, ChevronDown } from 'lucide-react'
 import { content } from '@/lib/virellis/content'
 import LogoMark from './Logo'
 
-const FOOTER_LINKS = {
-  'Agile Consulting': '/agile-consulting',
-  'Change Management': '/change-management',
-  'Services': '/services',
-  'Delivery Coaching': '/services',
-  'Insights': '/insights',
-  'Industries': '/industries',
-  'About': '/about',
-  'Approach': '/approach',
-  'Contact': '/contact',
-  'Discovery Call': '/contact',
-  'Engagement Brief': '/contact',
-}
+const FOOTER_LINKS = Object.fromEntries([
+  ...content.nav.map(item => [item.label, item.href]),
+  ...services.map(item => [item.name, item.href]),
+])
 
 export default function SiteChrome({ children }) {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
   const toggle = useRef(null)
-  useEffect(() => { setMenuOpen(false) }, [pathname])
+  const [expanded, setExpanded] = useState(false)
+  const nav = useRef(null)
+  const expertise = useRef(null)
+  function close() {
+    setMenuOpen(false)
+    setExpanded(false)
+  }
+  useEffect(close, [pathname])
+  useEffect(() => {
+    const dismiss = e => { if (!nav.current.contains(e.target)) close() }
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('focusin', dismiss)
+    return () => {
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('focusin', dismiss)
+    }
+  }, [])
 
-  const isActive = (href) => (href === '/' ? pathname === '/' : pathname.startsWith(href))
+  const links = content.nav.map(item => (
+    <Link key={item.href} href={item.href} onClick={close} aria-current={pathname === item.href ? 'page' : undefined}
+      className={`link-underline block py-3 text-sm lg:py-1 ${pathname === item.href ? 'text-electric' : 'text-muted-foreground hover:text-foreground'}`}>
+      {item.label}
+    </Link>
+  ))
+  const serviceLinks = services.map(item => (
+    <Link key={item.id} href={item.href} onClick={close} aria-current={pathname === item.href ? 'page' : undefined}
+      className="block rounded-lg px-3 py-2.5 text-sm hover:bg-secondary aria-[current=page]:text-electric">
+      {item.name}
+    </Link>
+  ))
 
   return (
     <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
 
       {/* Nav */}
-      <nav aria-label="Main" onKeyDown={event => {
+      <nav ref={nav} aria-label="Main" onKeyDown={event => {
+        if (expanded && event.key === 'Escape') {
+          setExpanded(false)
+          expertise.current.focus()
+        }
         if (menuOpen && event.key === 'Escape') {
           setMenuOpen(false)
           toggle.current.focus()
@@ -46,18 +69,20 @@ export default function SiteChrome({ children }) {
               <LogoMark className="h-7 w-7" />
               <span className="font-display text-sm font-semibold tracking-[0.28em] text-ink">{content.brand.name}</span>
             </Link>
-            <div className="hidden lg:flex items-center gap-8">
-              {content.nav.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href} onClick={() => setMenuOpen(false)} aria-current={pathname === item.href ? "page" : undefined}
-                  className={`link-underline text-[13px] tracking-wide transition-colors ${isActive(item.href) ? 'text-electric' : 'text-muted-foreground hover:text-foreground'}`}
-                >
-                  {item.label}
-                </Link>
-              ))}
+            <div className="hidden lg:flex items-center gap-6">
+              <div className="relative" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setExpanded(false) }}>
+                <button ref={expertise} className="flex items-center gap-1 text-sm" aria-expanded={expanded} aria-controls="expertise-list" onClick={() => setExpanded(!expanded)}>
+                  Expertise <ChevronDown size={15}/>
+                </button>
+                <div hidden={!expanded} id="expertise-list" className="absolute -left-4 top-10 w-80 rounded-2xl border bg-paper p-3 shadow-lg">
+                  <Link href="/services" onClick={close} className="mb-2 block border-b px-3 py-3 text-sm font-medium text-electric">All services →</Link>
+                  {serviceLinks}
+                </div>
+              </div>
+              {links.slice(1)}
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1">
+              <SiteSearch onOpen={close} />
               <Link href="/contact" className="btn-gold hidden sm:inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium">
                 Start a conversation <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
@@ -67,24 +92,13 @@ export default function SiteChrome({ children }) {
             </div>
           </div>
 
-          <AnimatePresence>
-            {menuOpen && (
-              <motion.div
-                initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-                className="lg:hidden mt-2 rounded-2xl glass p-3"
-              >
-                {content.nav.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href} onClick={() => setMenuOpen(false)} aria-current={pathname === item.href ? "page" : undefined}
-                    className={`block rounded-xl px-4 py-2.5 text-sm ${isActive(item.href) ? 'text-electric bg-gold/10' : 'text-muted-foreground'}`}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {menuOpen && (
+            <div className="lg:hidden mt-2 max-h-[calc(100dvh-110px)] overflow-y-auto rounded-2xl border bg-paper px-5 py-3 shadow-lg">
+              {links[0]}
+              <div className="border-l border-border">{serviceLinks}</div>
+              {links.slice(1)}
+            </div>
+          )}
         </div>
       </nav>
 
@@ -107,7 +121,7 @@ export default function SiteChrome({ children }) {
                 <div key={c.title}>
                   <div className="text-xs tracking-[0.3em] text-muted-foreground">{c.title.toUpperCase()}</div>
                   <ul className="mt-4 space-y-2.5">
-                    {c.links.map((l) => {
+                    {(c.title === 'Practice' ? services.map(service => service.name) : c.links).map((l) => {
                       const href = FOOTER_LINKS[l]
                       return (
                         <li key={l}>
@@ -125,7 +139,7 @@ export default function SiteChrome({ children }) {
             </div>
             <div className="mt-14 flex flex-col md:flex-row items-center justify-between gap-4 border-t border-border pt-8 text-xs text-muted-foreground">
               <span>{'\u00A9'} {new Date().getFullYear()} Virellis. {content.brand.tagline}</span>
-              <span className="tracking-[0.3em]">ORGANIZATIONAL TRANSFORMATION & AGILITY HEADQUARTERS</span>
+              <span className="tracking-[0.3em]">STRATEGY · TECHNOLOGY · DELIVERY</span>
             </div>
           </div>
         </footer>

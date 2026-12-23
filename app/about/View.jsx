@@ -3,7 +3,7 @@
 import { content } from '@/lib/virellis/content'
 import { Reveal, PageHeader } from '@/components/virellis/ui'
 import LeadershipConstellation from '@/components/virellis/LeadershipConstellation'
-import TestimonialsOrbit from '@/components/virellis/TestimonialsOrbit'
+import Link from 'next/link'
 
 const App = () => {
   const a = content.about
@@ -56,16 +56,10 @@ const App = () => {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section className="relative py-24 md:py-28 bg-paper">
-        <div className="mx-auto max-w-7xl px-6 md:px-10">
-          <Reveal className="max-w-3xl">
-            <p className="text-[11px] tracking-[0.45em] text-gold/80">{content.testimonials.eyebrow}</p>
-            <h2 className="font-display mt-5 text-3xl md:text-5xl font-semibold leading-[1.1] tracking-tight">{content.testimonials.title}</h2>
-            <p className="mt-5 max-w-2xl text-muted-foreground leading-relaxed">{content.testimonials.subtitle}</p>
-          </Reveal>
-        </div>
-        <div className="mt-12"><TestimonialsOrbit /></div>
+      <section className="mx-auto max-w-7xl px-6 py-20 md:px-10">
+        <h2 className="text-3xl font-semibold tracking-tight">Planning a digital transformation?</h2>
+        <p className="mt-4 max-w-xl text-muted-foreground">Tell us about the decision you need to make, who it affects and when you need to act.</p>
+        <Link className="btn-gold mt-7 inline-flex rounded-full px-6 py-3 text-sm font-medium" href="/contact">Request a discovery call ↗</Link>
       </section>
     </main>
   )

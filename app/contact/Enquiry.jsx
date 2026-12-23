@@ -1,12 +1,16 @@
 'use client'
 
 import { useState } from 'react'
+import { services } from '@/lib/virellis/services'
+import { useSearchParams } from 'next/navigation'
 import { ArrowUpRight } from 'lucide-react'
 
 const fields = 'mt-2 block w-full rounded-xl border border-[#cdc8de] bg-paper p-3 text-base font-normal'
 const address = 'hello@vrls.ca'
 
 export default function Enquiry({ formsEnabled }) {
+  const params = useSearchParams()
+  const selected = services.find(item => item.id === params.get('service'))?.name
   const [status, setStatus] = useState('idle')
 
   async function submit(event) {
@@ -14,7 +18,7 @@ export default function Enquiry({ formsEnabled }) {
     if (status === 'sending') return
     const data = new FormData(event.currentTarget)
     if (!formsEnabled || status === 'error') {
-      const body = ['message', 'name', 'organization', 'email'].map(key => data.get(key).trim()).filter(Boolean).join('\n\n')
+      const body = ['helpWith', 'message', 'name', 'organization', 'email'].map(key => data.get(key).trim()).filter(Boolean).join('\n\n')
       window.location.href = 'mailto:' + address + '?subject=Discovery%20call%20request&body=' + encodeURIComponent(body)
       return
     }
@@ -34,7 +38,7 @@ export default function Enquiry({ formsEnabled }) {
   }
 
   return (
-    <section className="rounded-3xl bg-[#f6f4ff] p-6 md:p-9">
+    <section className="min-w-0 rounded-3xl bg-[#f6f4ff] p-6 md:p-9">
       <h2 className="text-2xl font-semibold tracking-tight">Request a discovery call</h2>
       {status === 'sent' ? (
         <p role="status" className="mt-5">Thank you. We received your request and will arrange a time by email.</p>
@@ -50,6 +54,12 @@ export default function Enquiry({ formsEnabled }) {
           </label>
           <label className="block">Organisation (optional)
             <input name="organization" autoComplete="organization" maxLength={100} className={fields} />
+          </label>
+          <label className="block">Service of interest
+            <select name="helpWith" key={selected} defaultValue={selected || 'Not sure yet'} className={fields + ' min-w-0 w-full'}>
+              <option>Not sure yet</option>
+              {services.map(service => <option key={service.id}>{service.name}</option>)}
+            </select>
           </label>
           <label className="block">What would you like to discuss?
             <textarea name="message" required maxLength={1000} rows={4} className={fields} />

@@ -1,12 +1,7 @@
-import PracticePage from '@/components/virellis/PracticePage'
-import { content } from '@/lib/virellis/content'
+import PracticePage, { serviceMetadata } from '@/components/virellis/PracticePage'
 
-export default function AgileConsultingPage() {
-  return <PracticePage practice={content.agileConsulting} />
-}
+export const metadata = serviceMetadata('agile')
 
-export const metadata = {
-  title: 'Agile consulting',
-  description: 'Improve how teams prioritise work, collaborate and deliver useful products in complex organisations.',
-  alternates: { canonical: '/agile-consulting' },
+export default function Page() {
+  return <PracticePage id="agile" />
 }

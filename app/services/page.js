@@ -1,7 +1,7 @@
 export { default } from './View'
 
 export const metadata = {
-  title: 'Consulting services',
-  description: 'Explore agile consulting, change management, product delivery and organisational transformation services.',
+  title: 'Digital transformation services',
+  description: 'Explore our six services across strategy, agile consulting, change management, programme delivery, technology modernisation and AI automation.',
   alternates: { canonical: '/services' },
 }

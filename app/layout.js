@@ -4,15 +4,22 @@ import SiteChrome from '@/components/virellis/SiteChrome'
 
 export const metadata = {
   metadataBase: new URL('https://vrls.ca'),
-  title: { default: 'Virellis | Agile Consulting and Change Management', template: '%s | Virellis' },
+  title: { default: 'Digital Transformation Consulting | Virellis', template: '%s | Virellis' },
   description:
-    'Virellis helps complex organisations build agile ways of working and lead change that lasts. Practical consulting for delivery, operating models and adoption.',
+    'Virellis helps organisations plan and deliver digital transformation, modernise enterprise systems, adopt AI and support teams through change.',
+}
+
+const organisation = {
+  '@context': 'https://schema.org', '@type': 'Organization',
+  '@id': 'https://vrls.ca/#organisation', name: 'Virellis',
+  url: 'https://vrls.ca/', email: 'hello@vrls.ca', description: metadata.description,
 }
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className="light">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }} />
         <Providers>
           <SiteChrome>{children}</SiteChrome>
         </Providers>
