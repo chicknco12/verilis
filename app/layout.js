@@ -4,6 +4,7 @@ import SiteChrome from '@/components/virellis/SiteChrome'
 
 export const metadata = {
   metadataBase: new URL('https://vrls.ca'),
+  verification: { google: 'WxjDtZMWzCBbexw6-wf6dnoAkRVl_zio7HWq2iIzG80' },
   title: { default: 'Digital Transformation Consulting | Virellis', template: '%s | Virellis' },
   description:
     'Virellis helps organisations plan and deliver digital transformation, modernise enterprise systems, adopt AI and support teams through change.',
