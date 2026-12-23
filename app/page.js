@@ -7,14 +7,23 @@ import ServiceList from '@/components/virellis/ServiceList'
 
 export const metadata = { alternates: { canonical: '/' } }
 
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Virellis',
+  url: 'https://vrls.ca/',
+  publisher: { '@id': 'https://vrls.ca/#organisation' },
+}
+
 const App = () => {
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
       <section className="home-intro">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <div className="intro-copy">
             <p className="practice-label">{content.hero.eyebrow}</p>
-            <h1>Making <br />transformation <br />work in the <br /><span>real world.</span></h1>
+            <h1>Making digital <br />transformation <br />work in the <br /><span>real world.</span></h1>
             <p className="intro-summary">{content.hero.subtitle}</p>
             <div className="intro-links">
               <Link href="/services" className="btn-gold">Explore expertise <ArrowRight size={17}/></Link>
