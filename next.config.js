@@ -29,20 +29,12 @@ const nextConfig = {
   },
   // Renamed from experimental.serverComponentsExternalPackages in Next 15
   serverExternalPackages: ['mongodb'],
-  webpack(config, { dev }) {
-    if (dev) {
-      // Reduce CPU/memory from file watching
-      config.watchOptions = {
-        poll: 2000, // check every 2 seconds
-        aggregateTimeout: 300, // wait before rebuilding
-        ignored: ['**/node_modules'],
-      };
-    }
-    return config;
-  },
-  onDemandEntries: {
-    maxInactiveAge: 10000,
-    pagesBufferLength: 2,
+  async redirects() {
+    return ['agile-consulting', 'change-management'].map(slug => ({
+      source: '/expertise/' + slug,
+      destination: '/' + slug,
+      permanent: true,
+    }))
   },
   async headers() {
     return [

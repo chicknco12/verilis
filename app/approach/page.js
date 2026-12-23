@@ -26,3 +26,9 @@ export default function ApproachPage() {
     <section className="mx-auto max-w-7xl px-6 py-24 text-center md:px-10"><h2 className="font-display mx-auto max-w-4xl text-3xl font-semibold md:text-5xl">Transformation is not a rollout. It is a capability the organization learns to sustain.</h2><Link href="/contact" className="btn-gold mt-10 inline-flex items-center gap-2 rounded-full px-7 py-3.5">Start your transformation <ArrowRight className="h-4 w-4" /></Link></section>
   </main>
 }
+
+export const metadata = {
+  title: 'Our approach',
+  description: 'Explore how we assess readiness, work with teams and measure whether changes last.',
+  alternates: { canonical: '/approach' },
+}

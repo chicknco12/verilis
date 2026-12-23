@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import Lenis from 'lenis'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { content } from '@/lib/virellis/content'
 import LogoMark from './Logo'
@@ -17,93 +16,42 @@ const FOOTER_LINKS = {
   'Insights': '/insights',
   'Industries': '/industries',
   'About': '/about',
-  'Approach': '/about',
+  'Approach': '/approach',
   'Contact': '/contact',
   'Discovery Call': '/contact',
   'Engagement Brief': '/contact',
 }
 
-function Preloader() {
-  const letters = content.brand.name.split('')
-  return (
-    <motion.div
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white"
-      initial={{ opacity: 1 }}
-      exit={{ opacity: 0, transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1] } }}
-    >
-      <div className="flex items-center gap-3 overflow-hidden">
-        <LogoMark className="h-9 w-9" />
-        <div className="flex overflow-hidden">
-          {letters.map((l, i) => (
-            <motion.span
-              key={i}
-              className="font-display text-4xl md:text-5xl font-semibold tracking-[0.22em] text-ink"
-              initial={{ y: '110%', opacity: 0 }}
-              animate={{ y: '0%', opacity: 1 }}
-              transition={{ delay: 0.2 + i * 0.07, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {l}
-            </motion.span>
-          ))}
-        </div>
-      </div>
-      <motion.div
-        className="mt-6 h-px bg-gradient-to-r from-transparent via-gold to-transparent"
-        initial={{ width: 0, opacity: 0 }}
-        animate={{ width: 220, opacity: 1 }}
-        transition={{ delay: 0.9, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-      />
-    </motion.div>
-  )
-}
-
 export default function SiteChrome({ children }) {
   const pathname = usePathname()
-  const [loading, setLoading] = useState(true)
   const [menuOpen, setMenuOpen] = useState(false)
-  const lenisRef = useRef(null)
-
-  useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 2200)
-    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true })
-    lenisRef.current = lenis
-    let raf
-    const loop = (time) => { lenis.raf(time); raf = requestAnimationFrame(loop) }
-    raf = requestAnimationFrame(loop)
-
-    return () => {
-      clearTimeout(t)
-      cancelAnimationFrame(raf)
-      lenis.destroy()
-    }
-  }, [])
-
-  // Scroll to top + close mobile menu on route change
-  useEffect(() => {
-    setMenuOpen(false)
-    if (lenisRef.current) lenisRef.current.scrollTo(0, { immediate: true })
-    else window.scrollTo(0, 0)
-  }, [pathname])
+  const toggle = useRef(null)
+  useEffect(() => { setMenuOpen(false) }, [pathname])
 
   const isActive = (href) => (href === '/' ? pathname === '/' : pathname.startsWith(href))
 
   return (
     <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
-      <AnimatePresence>{loading && <Preloader />}</AnimatePresence>
+
       {/* Nav */}
-      <nav className="fixed top-0 inset-x-0 z-50">
+      <nav aria-label="Main" onKeyDown={event => {
+        if (menuOpen && event.key === 'Escape') {
+          setMenuOpen(false)
+          toggle.current.focus()
+        }
+      }} className="fixed top-0 inset-x-0 z-50">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <div className="mt-4 flex items-center justify-between rounded-full glass px-5 py-3">
             <Link href="/" className="flex items-center gap-2.5 group">
               <LogoMark className="h-7 w-7" />
               <span className="font-display text-sm font-semibold tracking-[0.28em] text-ink">{content.brand.name}</span>
             </Link>
-            <div className="hidden md:flex items-center gap-8">
+            <div className="hidden lg:flex items-center gap-8">
               {content.nav.map((item) => (
                 <Link
                   key={item.href}
-                  href={item.href}
-                  className={`link-underline text-[13px] tracking-wide transition-colors ${isActive(item.href) ? 'text-gold' : 'text-muted-foreground hover:text-foreground'}`}
+                  href={item.href} onClick={() => setMenuOpen(false)} aria-current={pathname === item.href ? "page" : undefined}
+                  className={`link-underline text-[13px] tracking-wide transition-colors ${isActive(item.href) ? 'text-electric' : 'text-muted-foreground hover:text-foreground'}`}
                 >
                   {item.label}
                 </Link>
@@ -113,7 +61,7 @@ export default function SiteChrome({ children }) {
               <Link href="/contact" className="btn-gold hidden sm:inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium">
                 Start a conversation <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
-              <button onClick={() => setMenuOpen((v) => !v)} className="md:hidden flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground" aria-label="Menu">
+              <button ref={toggle} aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)} className="lg:hidden flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground" aria-label="Menu">
                 {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
               </button>
             </div>
@@ -123,13 +71,13 @@ export default function SiteChrome({ children }) {
             {menuOpen && (
               <motion.div
                 initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-                className="md:hidden mt-2 rounded-2xl glass p-3"
+                className="lg:hidden mt-2 rounded-2xl glass p-3"
               >
                 {content.nav.map((item) => (
                   <Link
                     key={item.href}
-                    href={item.href}
-                    className={`block rounded-xl px-4 py-2.5 text-sm ${isActive(item.href) ? 'text-gold bg-gold/10' : 'text-muted-foreground'}`}
+                    href={item.href} onClick={() => setMenuOpen(false)} aria-current={pathname === item.href ? "page" : undefined}
+                    className={`block rounded-xl px-4 py-2.5 text-sm ${isActive(item.href) ? 'text-electric bg-gold/10' : 'text-muted-foreground'}`}
                   >
                     {item.label}
                   </Link>

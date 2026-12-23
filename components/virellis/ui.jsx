@@ -1,7 +1,5 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { motion, useInView } from 'framer-motion'
 import {
   Compass, ShieldCheck, Sparkles, Rocket, Database, RefreshCcw, LayoutDashboard, Users,
 } from 'lucide-react'
@@ -9,39 +7,11 @@ import {
 export const ICONS = { Compass, ShieldCheck, Sparkles, Rocket, Database, RefreshCcw, LayoutDashboard, Users }
 
 export function Counter({ value, prefix = '', suffix = '', decimals = 0 }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-60px' })
-  const [n, setN] = useState(0)
-  useEffect(() => {
-    if (!inView) return
-    let raf
-    const start = performance.now()
-    const dur = 1700
-    const tick = (now) => {
-      const p = Math.min(1, (now - start) / dur)
-      const e = 1 - Math.pow(1 - p, 3)
-      setN(value * e)
-      if (p < 1) raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [inView, value])
-  const disp = decimals > 0 ? n.toFixed(decimals) : Math.round(n).toString()
-  return <span ref={ref}>{prefix}{disp}{suffix}</span>
+  return <span>{prefix}{value.toFixed(decimals)}{suffix}</span>
 }
 
-export function Reveal({ children, delay = 0, className = '' }) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 34 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  )
+export function Reveal({ children, className }) {
+  return <div className={className}>{children}</div>
 }
 
 export function PageHeader({ eyebrow, title, subtitle, center = false }) {
