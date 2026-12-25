@@ -71,8 +71,8 @@ export default function Enquiry({ formsEnabled }) {
               {options.map(service => <option key={service.id}>{service.name}</option>)}
             </select>
           </label>
-          <label className="block">Preferred time (optional, Edmonton time)
-            <input name="preferredTime" maxLength={120} placeholder="e.g. Tuesday after 2 pm" className={fields} />
+          <label className="block">Preferred time and time zone (optional)
+            <input name="preferredTime" maxLength={120} placeholder="e.g. Tuesday after 2 pm ET" className={fields} />
           </label>
           <p className="font-normal text-muted-foreground">We’ll confirm a time by email. This request is free and doesn’t commit you to paid work.</p>
           <label className="block">What would you like to discuss?

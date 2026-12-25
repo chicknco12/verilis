@@ -5,7 +5,7 @@ export const metadata = pageMeta('/privacy-policy', 'Website Privacy Policy', 'H
 
 const sections = [
   ['When you contact us',
-    'We collect your name, email address, service choice and message. You can also tell us your organisation and preferred call time. We use these details to respond, arrange an online meeting, assess whether we can help and follow up about your enquiry.',
+    'We collect your name, email address, service choice and message. You can also tell us your organisation and preferred call time. We use these details to respond, arrange a meeting, assess whether we can help and follow up about your enquiry.',
     'Sending an enquiry does not subscribe you to marketing emails. Please leave out passwords, payment details and confidential information about customers, staff or patients.'],
   ['Hosting and processing outside Canada',
     'Netlify hosts this website and receives, filters and stores website form submissions for us. Its infrastructure may process or store information in the United States. Information processed there may be subject to local laws and lawful access by authorities.',

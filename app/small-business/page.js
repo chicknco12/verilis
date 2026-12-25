@@ -3,7 +3,7 @@ import { ArrowUpRight, Check } from 'lucide-react'
 import { pageMeta } from '@/lib/virellis/meta'
 import Checklist from './Checklist'
 
-export const metadata = pageMeta('/small-business', 'Small Business Consulting in Edmonton', 'Reduce paperwork and automate routine work with online consulting for Edmonton and Alberta small businesses. Explore the CAD $495 Digital Business Health Check.')
+export const metadata = pageMeta('/small-business', 'Digital Transformation for Small Businesses', 'Simplify quotes, invoicing and follow-up with Virellis. We work online or at your location by arrangement. Explore our $495 CAD Digital Business Health Check.')
 
 const examples = [
   ['Trades and contractors', 'Quotes go quiet after you send them.', 'Give each open estimate a follow-up date and an owner. Check how many quotes are waiting for a reply.', '/ai-automation'],
@@ -14,7 +14,7 @@ const questions = [
   ['Do I need to buy new software?', 'No. We look at the tools you already use first. If a new subscription could help, we explain the trade-offs before you decide.'],
   ['What should I bring?', 'Choose one process that eats up time. Bring a list of your tools and a recent example with personal and confidential information removed.'],
   ['Can you implement the improvements?', 'Yes. We can scope a separate project for automation, software setup or team training. You can also use the plan with your own team.'],
-  ['Where do we meet?', 'All consultations are online. Tell us your preferred time in Edmonton time when you request a call. We confirm by email.'],
+  ['Where do we meet?', 'We start with a free 20-minute call. We can then work online or meet at your location. If you’d like an on-site visit, tell us where you’re based and what you need so we can confirm availability.'],
 ]
 
 export default function SmallBusiness() {
@@ -23,9 +23,9 @@ export default function SmallBusiness() {
       <section className="bg-gradient-to-br from-paper to-[#f0edff]">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 pb-16 pt-32 md:px-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-24 lg:pt-44">
           <div>
-            <p className="practice-label">SMALL BUSINESS · EDMONTON &amp; ALBERTA</p>
+            <p className="practice-label">SMALL BUSINESS CONSULTING</p>
             <h1 className="mt-6 text-[clamp(2.4rem,5vw,4.8rem)] font-semibold leading-[1.03] tracking-[-.055em]">Spend less time <span className="text-electric">chasing paperwork.</span></h1>
-            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">We help small businesses simplify quoting, invoicing and follow-up. Start with one task that keeps you working late.</p>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">We help small businesses simplify quoting, invoicing and follow-up. We work online and can come to your workplace when you need hands-on support.</p>
             <Link href="/contact?service=small-business" className="btn-gold my-7 inline-flex items-center gap-3 rounded-full px-6 py-4 text-sm font-medium">Request a free 20-minute call <ArrowUpRight size={18}/></Link>
             <div><Checklist /></div>
           </div>
@@ -33,7 +33,7 @@ export default function SmallBusiness() {
             <h2 className="text-2xl font-semibold tracking-tight">Digital Business Health Check</h2>
             <p className="my-5 flex items-baseline gap-3"><strong className="text-5xl font-semibold tracking-tight text-electric">$495</strong> CAD · One-time fee</p>
             <ul className="space-y-4 border-y py-6">
-              {['A 60-minute online review of your workflow and tools', 'Three to five opportunities to reduce repetitive work', 'A prioritised 90-day plan and implementation estimate'].map(item =>
+              {['A 60-minute review of your workflow and tools', 'Three to five opportunities to reduce repetitive work', 'A prioritised 90-day plan and implementation estimate'].map(item =>
                 <li key={item} className="flex gap-3"><Check className="mt-1 shrink-0 text-electric" size={18}/>{item}</li>)}
             </ul>
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">We credit the $495 fee toward an implementation project of $2,500 CAD or more booked within 30 days of the review. Software and implementation cost extra. We confirm applicable taxes before you commit.</p>

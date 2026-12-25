@@ -8,7 +8,7 @@ import { services } from '@/lib/virellis/services'
 import { slugify } from '@/lib/virellis/slug'
 
 const pages = [
-  ['Small business consulting', '/small-business', 'Edmonton Alberta health check readiness checklist automation quotes invoicing'],
+  ['Small business consulting', '/small-business', 'online on-site in person digital transformation health check readiness checklist automation quotes invoicing'],
   ['Privacy policy', '/privacy-policy', 'cookies analytics data'],
   ['Terms and conditions', '/terms', 'website terms pricing'],
   ...services.map(s => [s.name, s.href, [s.title, s.summary, s.scenario, ...s.work.flat()].join(' ')]),
