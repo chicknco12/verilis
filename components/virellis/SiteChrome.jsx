@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 import { services } from '@/lib/virellis/services'
+import PrivacySettings from './PrivacySettings'
 import SiteSearch from './SiteSearch'
 import { ArrowUpRight, Menu, X, ChevronDown } from 'lucide-react'
 import { content } from '@/lib/virellis/content'
@@ -64,12 +65,12 @@ export default function SiteChrome({ children }) {
         }
       }} className="fixed top-0 inset-x-0 z-50">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
-          <div className="mt-4 flex items-center justify-between rounded-full glass px-5 py-3">
+          <div className="mt-3 flex items-center justify-between rounded-full glass px-4 py-2">
             <Link href="/" className="flex items-center gap-2.5 group">
               <LogoMark className="h-7 w-7" />
               <span className="font-display text-sm font-semibold tracking-[0.28em] text-ink">{content.brand.name}</span>
             </Link>
-            <div className="hidden lg:flex items-center gap-6">
+            <div className="hidden xl:flex items-center gap-5">
               <div className="relative" onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setExpanded(false) }}>
                 <button ref={expertise} className="flex items-center gap-1 text-sm" aria-expanded={expanded} aria-controls="expertise-list" onClick={() => setExpanded(!expanded)}>
                   Expertise <ChevronDown size={15}/>
@@ -86,14 +87,14 @@ export default function SiteChrome({ children }) {
               <Link href="/contact" className="btn-gold hidden sm:inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium">
                 Start a conversation <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
-              <button ref={toggle} aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)} className="lg:hidden flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground" aria-label="Menu">
+              <button ref={toggle} aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)} className="xl:hidden flex h-11 w-11 items-center justify-center rounded-full border border-border text-foreground" aria-label="Menu">
                 {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
               </button>
             </div>
           </div>
 
           {menuOpen && (
-            <div className="lg:hidden mt-2 max-h-[calc(100dvh-110px)] overflow-y-auto rounded-2xl border bg-paper px-5 py-3 shadow-lg">
+            <div className="xl:hidden mt-2 max-h-[calc(100dvh-110px)] overflow-y-auto rounded-2xl border bg-paper px-5 py-3 shadow-lg">
               {links[0]}
               <div className="border-l border-border">{serviceLinks}</div>
               {links.slice(1)}
@@ -103,7 +104,7 @@ export default function SiteChrome({ children }) {
       </nav>
 
       {/* Page content */}
-      <div className="relative z-10">
+      <div className="relative">
         {children}
 
         {/* Footer */}
@@ -139,7 +140,11 @@ export default function SiteChrome({ children }) {
             </div>
             <div className="mt-14 flex flex-col md:flex-row items-center justify-between gap-4 border-t border-border pt-8 text-xs text-muted-foreground">
               <span>{'\u00A9'} {new Date().getFullYear()} Virellis. {content.brand.tagline}</span>
-              <span className="tracking-[0.3em]">STRATEGY · TECHNOLOGY · DELIVERY</span>
+              <div className="flex flex-wrap justify-center gap-x-5 gap-y-3 text-sm">
+                <Link className="underline underline-offset-4" href="/privacy-policy">Privacy policy</Link>
+                <Link className="underline underline-offset-4" href="/terms">Terms and conditions</Link>
+                <PrivacySettings />
+              </div>
             </div>
           </div>
         </footer>

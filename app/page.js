@@ -1,3 +1,4 @@
+import { pageMeta } from '@/lib/virellis/meta'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { content } from '@/lib/virellis/content'
@@ -5,7 +6,7 @@ import { Reveal, Counter } from '@/components/virellis/ui'
 
 import ServiceList from '@/components/virellis/ServiceList'
 
-export const metadata = { alternates: { canonical: '/' } }
+export const metadata = pageMeta('/', 'Digital Transformation Consulting in Edmonton', 'Virellis helps small businesses and enterprise teams in Edmonton and across Alberta modernise systems, automate workflows and adopt AI.')
 
 const website = {
   '@context': 'https://schema.org',
@@ -41,6 +42,17 @@ const App = () => {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-6 pt-16 md:px-10">
+        <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-[#f4f1ff] p-7 md:p-10">
+          <div>
+            <p className="practice-label">FOR SMALL BUSINESSES</p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight">Still doing paperwork after hours?</h2>
+            <p className="mt-3 max-w-xl text-muted-foreground">Start with a free checklist or explore the $495 CAD Digital Business Health Check.</p>
+          </div>
+          <Link href="/small-business" className="btn-gold inline-flex items-center gap-3 rounded-full px-5 py-3 text-sm font-medium">Small business services <ArrowRight size={16}/></Link>
+        </div>
       </section>
 
       {/* CAPABILITIES PREVIEW */}

@@ -1,3 +1,4 @@
+import { pageMeta } from '@/lib/virellis/meta'
 import { Suspense } from 'react'
 import Enquiry from './Enquiry'
 
@@ -20,8 +21,4 @@ export default function ContactPage() {
   )
 }
 
-export const metadata = {
-  title: { absolute: 'Contact Virellis | Digital Transformation Consulting' },
-  description: 'Request a discovery call with Virellis to discuss your digital transformation strategy, enterprise system upgrades, AI adoption or process automation.',
-  alternates: { canonical: '/contact' },
-}
+export const metadata = pageMeta('/contact', 'Contact Virellis | Digital Transformation Consulting', 'Request a free 20-minute online consultation about digital transformation, business software, workflow automation or AI adoption.')

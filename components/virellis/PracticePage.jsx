@@ -1,3 +1,4 @@
+import { pageMeta } from '@/lib/virellis/meta'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { byId } from '@/lib/virellis/services'
@@ -6,7 +7,7 @@ import { slugify } from '@/lib/virellis/slug'
 
 export function serviceMetadata(id) {
   const service = byId[id]
-  return { title: service.title, description: service.summary, alternates: { canonical: service.href } }
+  return pageMeta(service.href, service.title, service.summary)
 }
 
 export default function PracticePage({ id }) {

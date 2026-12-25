@@ -235,3 +235,18 @@ main h1, main h2, main h3 { overflow-wrap: anywhere; }
   nav > div:first-child { padding-inline: 14px; }
 }
 body:has(dialog[open]) { overflow: hidden; }
+
+html { scroll-padding-top:100px; }
+body:has(.privacy-banner) { padding-bottom:180px; }
+body:has(.privacy-banner) :is(a, button, input, textarea, select) { scroll-margin-bottom:180px; }
+.privacy-banner { bottom:max(.75rem, env(safe-area-inset-bottom)); }
+@media (max-width:767px) {
+  body:has(.privacy-banner) { padding-bottom:260px; }
+  body:has(.privacy-banner) :is(a, button, input, textarea, select) { scroll-margin-bottom:250px; }
+  input, select, textarea { font-size:16px; }
+  footer a, footer button { display:inline-flex; align-items:center; min-height:40px; }
+}
+@media(max-width:370px) {
+  nav .font-display { font-size:12px; letter-spacing:.18em; }
+  .intro-links a { flex-grow:1; justify-content:center; }
+}

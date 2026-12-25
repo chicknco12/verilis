@@ -1,7 +1,4 @@
+import { pageMeta } from '@/lib/virellis/meta'
 export { default } from './View'
 
-export const metadata = {
-  title: 'Industries',
-  description: 'See how Virellis works with regulated organisations across government, healthcare, financial services and technology.',
-  alternates: { canonical: '/industries' },
-}
+export const metadata = pageMeta('/industries', 'Digital Transformation by Industry', 'Explore digital transformation examples in healthcare, government, financial services, retail, technology and telecommunications.')

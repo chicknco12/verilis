@@ -1,3 +1,4 @@
+import { pageMeta } from '@/lib/virellis/meta'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
@@ -27,8 +28,4 @@ export default function ApproachPage() {
   </main>
 }
 
-export const metadata = {
-  title: 'Our approach',
-  description: 'Explore how we assess readiness, work with teams and measure whether changes last.',
-  alternates: { canonical: '/approach' },
-}
+export const metadata = pageMeta('/approach', 'Our Digital Transformation Approach', 'See how Virellis assesses your workflows, sets priorities, tests new ways of working and measures results with your team.')

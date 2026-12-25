@@ -1,10 +1,13 @@
 const CORS_ORIGINS = process.env.CORS_ORIGINS
 
 const securityHeaders = [
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
   // SAMEORIGIN + frame-ancestors 'self' prevents this site (including the lead
   // capture chat form) from being iframed by third-party origins (clickjacking).
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  { key: "Content-Security-Policy", value: "frame-ancestors 'self';" },
+  { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'" },
 ]
 
 // Only advertise CORS headers when an explicit allow-list origin is configured.

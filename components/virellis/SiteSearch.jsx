@@ -8,6 +8,9 @@ import { services } from '@/lib/virellis/services'
 import { slugify } from '@/lib/virellis/slug'
 
 const pages = [
+  ['Small business consulting', '/small-business', 'Edmonton Alberta health check readiness checklist automation quotes invoicing'],
+  ['Privacy policy', '/privacy-policy', 'cookies analytics data'],
+  ['Terms and conditions', '/terms', 'website terms pricing'],
   ...services.map(s => [s.name, s.href, [s.title, s.summary, s.scenario, ...s.work.flat()].join(' ')]),
   ...content.insights.articles.map(a => [a.title, '/insights/' + slugify(a.title), [a.category, a.excerpt, ...a.paragraphs].join(' ')]),
   ['Digital transformation services', '/services', 'expertise'],
@@ -32,7 +35,7 @@ export default function SiteSearch({ onOpen }) {
 
   return (
     <>
-      <button aria-label="Search site" className="grid h-10 w-10 place-items-center rounded-full hover:bg-secondary" onClick={() => {
+      <button aria-label="Search site" className="grid h-11 w-11 place-items-center rounded-full hover:bg-secondary" onClick={() => {
         onOpen()
         dialog.current.showModal()
         dialog.current.querySelector('input').focus()

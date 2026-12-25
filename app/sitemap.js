@@ -6,6 +6,9 @@ export default function sitemap() {
   const paths = [
     '',
     '/services',
+    '/small-business',
+    '/privacy-policy',
+    '/terms',
     '/industries',
     '/about',
     '/approach',
@@ -14,5 +17,5 @@ export default function sitemap() {
     ...services.map(service => service.href),
     ...content.insights.articles.map(article => '/insights/' + slugify(article.title)),
   ]
-  return paths.map(path => ({ url: 'https://vrls.ca' + path }))
+  return paths.map(path => ({ url: 'https://vrls.ca' + (path || '/') }))
 }

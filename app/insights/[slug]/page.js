@@ -1,3 +1,4 @@
+import { pageMeta } from '@/lib/virellis/meta'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { content } from '@/lib/virellis/content'
@@ -17,7 +18,7 @@ function getArticle(slug) {
 export async function generateMetadata({ params }) {
   const { slug } = await params
   const { title, excerpt } = getArticle(slug)
-  return { title, description: excerpt, alternates: { canonical: '/insights/' + slug } }
+  return pageMeta('/insights/' + slug, title, excerpt)
 }
 
 export default async function InsightArticle({ params }) {
